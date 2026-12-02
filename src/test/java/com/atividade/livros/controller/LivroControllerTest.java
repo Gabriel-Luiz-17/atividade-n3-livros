@@ -5,6 +5,8 @@ import com.atividade.livros.service.LivroService;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -138,7 +140,7 @@ class LivroControllerTest {
         verify(livroService).excluir(99L);
     }
 
-    private Livro livro() {
+    private @NonNull Livro livro() {
         Livro livro = new Livro();
         livro.setId(1L);
         livro.setTitulo("Dom Casmurro");
